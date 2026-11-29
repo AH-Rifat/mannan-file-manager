@@ -1,138 +1,143 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
-
-@custom-variant dark (&:is(.dark *));
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/*
+ * Design system: soft beige surfaces + deep teal primary (neumorphic).
+ *
+ * Every shadcn component reads these tokens, so components added later with
+ * `npx shadcn@latest add <name>` pick up the design automatically:
+ *   - colors   -> bg-background, bg-primary, border-input, ring-ring ...
+ *   - radius   -> rounded-sm/md/lg/xl/2xl = 4/8/12/16/24px
+ *   - elevation-> shadow-* utilities (see mapping below)
+ */
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Radius scale: 4 / 8 / 12 / 16 / 24px */
+    --radius-sm: 4px;
+    --radius-md: 8px;
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-3xl: 32px;
+    --radius-4xl: 40px;
+
+    /* Elevation: xs = L2 hover, sm = L3 raised, lg = L4 modal, 2xl = L5 popover */
+    --shadow-2xs: 1px 1px 2px var(--neu-dark), -1px -1px 2px var(--neu-light);
+    --shadow-xs: 2px 2px 4px var(--neu-dark), -2px -2px 4px var(--neu-light);
+    --shadow-sm: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light);
+    --shadow-md: 5px 5px 12px var(--neu-dark), -5px -5px 12px var(--neu-light);
+    --shadow-lg: 8px 8px 20px var(--neu-dark), -8px -8px 20px var(--neu-light);
+    --shadow-xl: 12px 12px 28px var(--neu-dark), -12px -12px 28px var(--neu-light);
+    --shadow-2xl: 16px 16px 40px var(--neu-dark), -16px -16px 40px var(--neu-light);
+
+    /* Inset layer (fields) and pressed state */
+    --shadow-inset: var(--neu-inset);
+    --shadow-pressed: inset 3px 3px 8px rgb(0 0 0 / 0.35), inset -2px -2px 6px rgb(255 255 255 / 0.12);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
+    --radius: 0.75rem;
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #ece4d6;
+    --foreground: #2a2823;
+    --card: #f0e9dd;
+    --card-foreground: #2a2823;
+    --popover: #f3ede3;
+    --popover-foreground: #2a2823;
+    --primary: #124e50;
+    --primary-foreground: #f6f1e7;
+    --secondary: #e6dccb;
+    --secondary-foreground: #2a2823;
+    --muted: #ddd5c5;
+    --muted-foreground: #6b655a;
+    --accent: #e2d8c6;
+    --accent-foreground: #124e50;
+    --destructive: #b3362f;
+    --border: #dcd2bf;
+    --input: #cfc4ae;
+    --ring: #1f7a7d;
+
+    --chart-1: #124e50;
+    --chart-2: #2f8a87;
+    --chart-3: #b98b4d;
+    --chart-4: #8a6f4a;
+    --chart-5: #c76b4a;
+
+    --sidebar: #e8dfcf;
+    --sidebar-foreground: #2a2823;
+    --sidebar-primary: #124e50;
+    --sidebar-primary-foreground: #f6f1e7;
+    --sidebar-accent: #dcd2bf;
+    --sidebar-accent-foreground: #124e50;
+    --sidebar-border: #d3c8b4;
+    --sidebar-ring: #1f7a7d;
+
+    /* Neumorphic light/dark edges */
+    --neu-light: rgb(255 255 255 / 0.9);
+    --neu-dark: rgb(156 134 100 / 0.35);
+    --neu-inset: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+
+    body {
+        @apply bg-background text-foreground;
     }
-  html {
-    @apply font-sans;
-    }
+}
+
+/*
+ * Form fields use the inset layer by default, including shadcn fields added
+ * later (they ship with `shadow-xs`). Kept outside @layer so it wins over the
+ * component's own shadow utility; focus rings are unaffected.
+ */
+[data-slot='input'],
+[data-slot='textarea'],
+[data-slot='select-trigger'],
+[data-slot='input-otp-slot'] {
+    --tw-shadow: var(--neu-inset);
 }

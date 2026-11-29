@@ -1,1 +1,14 @@
-export { cn } from "cn"
+import { clsx, type ClassValue } from 'clsx';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+const twMerge = extendTailwindMerge({
+    extend: {
+        classGroups: {
+            shadow: [{ shadow: ['inset', 'pressed'] }],
+        },
+    },
+});
+
+export function cn(...inputs: ClassValue[]) {
+    return twMerge(clsx(inputs));
+}
