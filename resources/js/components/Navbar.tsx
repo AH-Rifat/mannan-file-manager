@@ -25,8 +25,11 @@ export default function Navbar() {
                     <DropdownMenu.Trigger asChild>
                         <Avatar className="h-10 w-10 cursor-pointer">
                             <AvatarImage
-                                src="https://github.com/shadcn.png"
-                                alt="@shadcn"
+                                src={
+                                    user?.image ??
+                                    "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png"
+                                }
+                                alt="User Avatar"
                             />
                             <AvatarFallback>
                                 {user?.name.charAt(0).toUpperCase()}
@@ -46,7 +49,7 @@ export default function Navbar() {
                                     {user?.name}
                                 </span>
                                 <span className="text-sm font-normal text-muted-foreground">
-                                    {user?.email}
+                                    {user?.phone}
                                 </span>
                             </DropdownMenu.Label>
                             <DropdownMenu.Separator className="my-1 h-px bg-border" />
