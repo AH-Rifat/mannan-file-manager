@@ -13,6 +13,7 @@ export interface User {
     phone: string;
     email: string | null;
     image?: string | null;
+    image_url: string | null;
 }
 
 interface Credentials {
@@ -25,6 +26,7 @@ interface AuthContextValue {
     loading: boolean;
     login: (credentials: Credentials) => Promise<void>;
     logout: () => Promise<void>;
+    setUser: (user: User | null) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -52,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, logout }}>
+        <AuthContext.Provider value={{ user, loading, login, logout, setUser }}>
             {children}
         </AuthContext.Provider>
     );

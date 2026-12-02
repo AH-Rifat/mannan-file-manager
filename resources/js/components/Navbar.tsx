@@ -1,7 +1,9 @@
 import { HardDrive, LogOut, Settings, User } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { DropdownMenu } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { getInitials } from "@/lib/format";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
 const appName: string = import.meta.env.VITE_APP_NAME ?? "File Manager App";
@@ -22,18 +24,17 @@ export default function Navbar() {
                 </div>
 
                 <DropdownMenu.Root>
-                    <DropdownMenu.Trigger asChild>
+                    <DropdownMenu.Trigger
+                        className="rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
+                        aria-label="Account menu"
+                    >
                         <Avatar className="h-10 w-10 cursor-pointer">
                             <AvatarImage
-                                src={
-                                    user?.image ??
-                                    "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png"
-                                }
+                                src={user?.image_url ?? undefined}
                                 alt="User Avatar"
                             />
                             <AvatarFallback>
-                                {user?.name.charAt(0).toUpperCase()}
-                                {user?.name.charAt(1).toUpperCase()}
+                                {getInitials(user?.name ?? "")}
                             </AvatarFallback>
                         </Avatar>
                     </DropdownMenu.Trigger>
@@ -53,11 +54,21 @@ export default function Navbar() {
                                 </span>
                             </DropdownMenu.Label>
                             <DropdownMenu.Separator className="my-1 h-px bg-border" />
-                            <DropdownMenu.Item className="flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground">
-                                <User className="size-4" /> My Profile
+                            <DropdownMenu.Item
+                                asChild
+                                className="flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground"
+                            >
+                                <Link to="/profile">
+                                    <User className="size-4" /> My Profile
+                                </Link>
                             </DropdownMenu.Item>
-                            <DropdownMenu.Item className="flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground">
-                                <Settings className="size-4" /> Settings
+                            <DropdownMenu.Item
+                                asChild
+                                className="flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground"
+                            >
+                                <Link to="/settings">
+                                    <Settings className="size-4" /> Settings
+                                </Link>
                             </DropdownMenu.Item>
                             <DropdownMenu.Separator className="my-1 h-px bg-border" />
                             <DropdownMenu.Item
