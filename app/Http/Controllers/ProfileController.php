@@ -69,6 +69,7 @@ class ProfileController extends Controller
         }
 
         $this->deletePhotoFile($user->image);
+        Storage::disk('public')->delete($user->mediaFiles()->pluck('path')->all());
         $user->delete();
 
         return response()->noContent();

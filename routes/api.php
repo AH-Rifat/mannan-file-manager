@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MediaFileController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
@@ -17,6 +18,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy']);
     Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
     Route::delete('/profile/photo', [ProfileController::class, 'destroyPhoto']);
+
+    Route::get('/files', [MediaFileController::class, 'index']);
+    Route::post('/files', [MediaFileController::class, 'store']);
+    Route::delete('/files/{mediaFile}', [MediaFileController::class, 'destroy'])->whereNumber('mediaFile');
 
     Route::put('/password', [PasswordController::class, 'update'])->middleware('throttle:6,1');
 });

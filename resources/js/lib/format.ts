@@ -11,3 +11,11 @@ export function getInitials(name: string): string {
 
     return (words[0][0] + words[words.length - 1][0]).toUpperCase();
 }
+
+export function formatFileSize(bytes: number): string {
+    if (bytes < 1024 * 1024) {
+        return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
