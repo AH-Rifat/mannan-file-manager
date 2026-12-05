@@ -36,14 +36,18 @@ export default function Dashboard() {
         api.get<MediaFile[]>("/api/files")
             .then(({ data }) => setFiles(data))
             .catch((err) =>
-                setLoadError(getErrorMessage(err, "Could not load your files.")),
+                setLoadError(
+                    getErrorMessage(err, "Could not load your files."),
+                ),
             )
             .finally(() => setLoading(false));
     }, []);
 
     const updateItem = (id: number, patch: Partial<UploadItem>): void => {
         setQueue((items) =>
-            items.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+            items.map((item) =>
+                item.id === id ? { ...item, ...patch } : item,
+            ),
         );
     };
 
@@ -101,7 +105,10 @@ export default function Dashboard() {
                     getFieldErrors(err).file ??
                     (err instanceof Error && !isAxiosError(err)
                         ? err.message
-                        : getErrorMessage(err, `Could not upload this ${type}.`)),
+                        : getErrorMessage(
+                              err,
+                              `Could not upload this ${type}.`,
+                          )),
             });
         }
     };
@@ -170,7 +177,9 @@ export default function Dashboard() {
                     <div>
                         <h1 className="text-2xl font-semibold">My files</h1>
                         <p className="text-sm text-muted-foreground">
-                            {files.length === 1 ? "1 file" : `${files.length} files`}
+                            {files.length === 1
+                                ? "1 file"
+                                : `${files.length} files`}
                         </p>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
@@ -212,17 +221,22 @@ export default function Dashboard() {
                                                     : "text-xs text-muted-foreground"
                                             }
                                         >
-                                            {item.status === "waiting" && "Waiting…"}
+                                            {item.status === "waiting" &&
+                                                "Waiting…"}
                                             {item.status === "optimizing" &&
                                                 `Optimizing ${formatFileSize(item.originalSize)}…`}
                                             {item.status === "uploading" &&
                                                 item.finalSize !== null &&
                                                 `${
-                                                    item.finalSize !== item.originalSize
+                                                    item.finalSize !==
+                                                    item.originalSize
                                                         ? `${formatFileSize(item.originalSize)} → ${formatFileSize(item.finalSize)}`
-                                                        : formatFileSize(item.finalSize)
+                                                        : formatFileSize(
+                                                              item.finalSize,
+                                                          )
                                                 } · ${item.progress}%`}
-                                            {item.status === "error" && item.error}
+                                            {item.status === "error" &&
+                                                item.error}
                                         </p>
                                     </div>
                                     {item.status === "error" && (
@@ -240,7 +254,9 @@ export default function Dashboard() {
                                     <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
                                         <div
                                             className="h-full rounded-full bg-primary transition-[width]"
-                                            style={{ width: `${item.progress}%` }}
+                                            style={{
+                                                width: `${item.progress}%`,
+                                            }}
                                         />
                                     </div>
                                 )}
@@ -268,10 +284,13 @@ export default function Dashboard() {
                     )}
 
                     {files.length > 0 && (
-                        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5">
                             {files.map((file) => (
                                 <li key={file.id}>
-                                    <FileCard file={file} onDelete={deleteFile} />
+                                    <FileCard
+                                        file={file}
+                                        onDelete={deleteFile}
+                                    />
                                 </li>
                             ))}
                         </ul>

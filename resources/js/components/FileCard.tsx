@@ -76,40 +76,46 @@ export default function FileCard({ file, onDelete }: FileCardProps) {
                     />
                 )}
             </div>
-            <div className="space-y-3 p-3">
-                <div>
-                    <p className="truncate text-sm font-semibold">
+            <div className="space-y-3 p-3 sm:p-4">
+                <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold sm:text-base">
                         {file.name}
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-muted-foreground sm:text-sm">
                         {formatFileSize(file.size)}
                     </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
                     <Button
                         asChild
                         variant="outline"
-                        size="sm"
-                        className="flex-1"
+                        size="icon-sm"
+                        className="sm:size-auto sm:px-3"
+                        aria-label={`View ${file.name}`}
                     >
                         <a
                             href={file.url}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            <Eye />
-                            View
+                            <Eye className="size-4" />
+                            <span className="hidden lg:inline-flex items-center gap-1">
+                                View
+                            </span>
                         </a>
                     </Button>
                     <Button
                         asChild
                         variant="outline"
-                        size="sm"
-                        className="flex-1"
+                        size="icon-sm"
+                        className="sm:size-auto sm:px-3"
+                        aria-label={`Download ${file.name}`}
                     >
                         <a href={file.url} download={file.name}>
-                            <Download />
-                            Download
+                            <Download className="size-4" />
+                            <span className="hidden lg:inline-flex items-center gap-1">
+                                Download
+                            </span>
                         </a>
                     </Button>
                     <AlertDialog open={open} onOpenChange={handleOpenChange}>
@@ -121,10 +127,10 @@ export default function FileCard({ file, onDelete }: FileCardProps) {
                                 aria-label={`Delete ${file.name}`}
                                 className="text-destructive hover:text-destructive"
                             >
-                                <Trash2 />
+                                <Trash2 className="size-4" />
                             </Button>
                         </AlertDialogTrigger>
-                        <AlertDialogContent className="max-sm:top-auto max-sm:bottom-0 max-sm:left-0 max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+                        <AlertDialogContent className="max-sm:top-auto max-sm:bottom-0 max-sm:left-0 max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:pb-[max(1.5rem,env(safe-area-inset-bottom))] max-sm:rounded-t-lg">
                             <AlertDialogHeader>
                                 <AlertDialogTitle>
                                     Delete this {file.type}?
@@ -139,12 +145,15 @@ export default function FileCard({ file, onDelete }: FileCardProps) {
                                     {error}
                                 </StatusMessage>
                             )}
-                            <AlertDialogFooter>
-                                <AlertDialogCancel disabled={deleting}>
+                            <AlertDialogFooter className="flex-col-reverse sm:flex-row gap-2">
+                                <AlertDialogCancel
+                                    disabled={deleting}
+                                    className="w-full sm:w-auto"
+                                >
                                     Cancel
                                 </AlertDialogCancel>
                                 <AlertDialogAction
-                                    className="bg-destructive text-white hover:bg-destructive/90"
+                                    className="bg-destructive text-white hover:bg-destructive/90 w-full sm:w-auto"
                                     disabled={deleting}
                                     onClick={(event) => {
                                         event.preventDefault();
