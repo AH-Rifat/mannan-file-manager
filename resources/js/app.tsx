@@ -8,6 +8,7 @@ import Login from "@/pages/Login";
 import Dashboard from "@/pages/Dashboard";
 import Profile from "@/pages/Profile";
 import Settings from "@/pages/Settings";
+import NotesPage from "@/pages/notes/NotesPage";
 
 const container = document.getElementById("app");
 
@@ -26,6 +27,7 @@ createRoot(container).render(
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/settings" element={<Settings />} />
+                    <Route path="/notes" element={<NotesPage />} />
                 </Route>
                 <Route
                     path="*"

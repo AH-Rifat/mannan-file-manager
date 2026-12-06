@@ -56,4 +56,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(MediaFile::class);
     }
+
+    /**
+     * @return HasMany<Note, $this>
+     */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(Note::class);
+    }
 }

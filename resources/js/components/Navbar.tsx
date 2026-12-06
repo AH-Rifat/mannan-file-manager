@@ -1,4 +1,4 @@
-import { HardDrive, LogOut, Settings, User } from "lucide-react";
+import { HardDrive, LogOut, Settings, StickyNote, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { DropdownMenu } from "radix-ui";
@@ -14,14 +14,14 @@ export default function Navbar() {
     return (
         <header className="sticky top-0 z-40 border-b bg-card/90 shadow-sm backdrop-blur">
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-                <div className="flex min-w-0 items-center gap-2.5">
+                <Link to="/" className="flex min-w-0 items-center gap-2.5">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
                         <HardDrive className="size-5" />
                     </span>
                     <span className="truncate text-base font-semibold sm:text-lg">
                         {appName}
                     </span>
-                </div>
+                </Link>
 
                 <DropdownMenu.Root>
                     <DropdownMenu.Trigger
@@ -68,6 +68,14 @@ export default function Navbar() {
                             >
                                 <Link to="/settings">
                                     <Settings className="size-4" /> Settings
+                                </Link>
+                            </DropdownMenu.Item>
+                            <DropdownMenu.Item
+                                asChild
+                                className="flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground"
+                            >
+                                <Link to="/notes">
+                                    <StickyNote className="size-4" /> Notes
                                 </Link>
                             </DropdownMenu.Item>
                             <DropdownMenu.Separator className="my-1 h-px bg-border" />
