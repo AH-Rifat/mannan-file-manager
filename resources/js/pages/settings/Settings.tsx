@@ -1,6 +1,5 @@
 import { useState, type ChangeEvent } from "react";
 import { Check, Loader2 } from "lucide-react";
-import api from "@/lib/api";
 import { getErrorMessage, getFieldErrors } from "@/lib/errors";
 import { cn } from "@/lib/utils";
 import PageLayout from "@/components/PageLayout";
@@ -16,6 +15,7 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card";
+import { settingsApi } from "./api";
 
 const emptyForm = {
     current_password: "",
@@ -59,7 +59,7 @@ export default function Settings() {
         setStatus(null);
 
         try {
-            await api.put("/api/password", form);
+            await settingsApi.updatePassword(form);
             setForm(emptyForm);
             setStatus({
                 type: "success",

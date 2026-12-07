@@ -7,7 +7,7 @@ import GuestRoute from "@/components/GuestRoute";
 import Login from "@/pages/Login";
 import Dashboard from "@/pages/Dashboard";
 import ProfilePage from "@/pages/profile/ProfilePage";
-import Settings from "@/pages/Settings";
+import Settings from "@/pages/settings/Settings";
 import NotesPage from "@/pages/notes/NotesPage";
 
 const container = document.getElementById("app");
