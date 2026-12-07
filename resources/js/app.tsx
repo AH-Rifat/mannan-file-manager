@@ -6,7 +6,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import GuestRoute from "@/components/GuestRoute";
 import Login from "@/pages/Login";
 import Dashboard from "@/pages/Dashboard";
-import Profile from "@/pages/Profile";
+import ProfilePage from "@/pages/profile/ProfilePage";
 import Settings from "@/pages/Settings";
 import NotesPage from "@/pages/notes/NotesPage";
 
@@ -25,7 +25,7 @@ createRoot(container).render(
                 </Route>
                 <Route element={<ProtectedRoute />}>
                     <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/profile" element={<Profile />} />
+                    <Route path="/profile" element={<ProfilePage />} />
                     <Route path="/settings" element={<Settings />} />
                     <Route path="/notes" element={<NotesPage />} />
                 </Route>
