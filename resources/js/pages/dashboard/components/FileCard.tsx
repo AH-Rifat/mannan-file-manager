@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Download, Eye, Loader2, Play, Trash2 } from "lucide-react";
 import { getErrorMessage } from "@/lib/errors";
 import { formatFileSize } from "@/lib/format";
-import type { MediaFile } from "@/lib/media";
+import type { MediaFile } from "@/pages/dashboard/types";
 import StatusMessage from "@/components/StatusMessage";
 import {
     AlertDialog,

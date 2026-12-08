@@ -2,28 +2,21 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { isAxiosError } from "axios";
 import { CircleAlert, ImagePlus, Loader2, Video, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import FileCard from "@/components/FileCard";
 import StatusMessage from "@/components/StatusMessage";
 import { Button } from "@/components/ui/button";
-import api from "@/lib/api";
 import { getErrorMessage, getFieldErrors } from "@/lib/errors";
 import { formatFileSize } from "@/lib/format";
 import { compressImage } from "@/lib/image";
-import { MAX_VIDEO_BYTES, type MediaFile } from "@/lib/media";
+import { filesApi } from "@/pages/dashboard/api";
+import FileCard from "@/pages/dashboard/components/FileCard";
+import {
+    MAX_VIDEO_BYTES,
+    type FileType,
+    type MediaFile,
+    type UploadItem,
+} from "@/pages/dashboard/types";
 
-type FileType = MediaFile["type"];
-
-interface UploadItem {
-    id: number;
-    name: string;
-    originalSize: number;
-    finalSize: number | null;
-    progress: number;
-    status: "waiting" | "optimizing" | "uploading" | "error";
-    error: string;
-}
-
-export default function Dashboard() {
+export default function DashboardPage() {
     const imageInput = useRef<HTMLInputElement>(null);
     const videoInput = useRef<HTMLInputElement>(null);
     const nextId = useRef(0);
@@ -33,7 +26,8 @@ export default function Dashboard() {
     const [queue, setQueue] = useState<UploadItem[]>([]);
 
     useEffect(() => {
-        api.get<MediaFile[]>("/api/files")
+        filesApi
+            .list()
             .then(({ data }) => setFiles(data))
             .catch((err) =>
                 setLoadError(
@@ -86,14 +80,12 @@ export default function Dashboard() {
                 progress: 0,
             });
 
-            const { data } = await api.post<MediaFile>("/api/files", body, {
-                onUploadProgress: (event) => {
-                    updateItem(id, {
-                        progress: Math.round(
-                            (event.loaded / (event.total ?? upload.size)) * 100,
-                        ),
-                    });
-                },
+            const { data } = await filesApi.upload(body, (event) => {
+                updateItem(id, {
+                    progress: Math.round(
+                        (event.loaded / (event.total ?? upload.size)) * 100,
+                    ),
+                });
             });
 
             setFiles((current) => [data, ...current]);
@@ -147,7 +139,7 @@ export default function Dashboard() {
         };
 
     const deleteFile = async (file: MediaFile): Promise<void> => {
-        await api.delete(`/api/files/${file.id}`);
+        await filesApi.remove(file.id);
         setFiles((current) => current.filter((item) => item.id !== file.id));
     };
 
