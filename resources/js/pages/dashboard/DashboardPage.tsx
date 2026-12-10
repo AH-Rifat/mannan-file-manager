@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { isAxiosError } from "axios";
 import { CircleAlert, ImagePlus, Loader2, Video, X } from "lucide-react";
+import DataPagination from "@/components/DataPagination";
 import Navbar from "@/components/Navbar";
 import StatusMessage from "@/components/StatusMessage";
 import { Button } from "@/components/ui/button";
@@ -9,10 +10,12 @@ import { formatFileSize } from "@/lib/format";
 import { compressImage } from "@/lib/image";
 import { filesApi } from "@/pages/dashboard/api";
 import FileCard from "@/pages/dashboard/components/FileCard";
+import SearchInput from "@/pages/dashboard/components/SearchInput";
 import {
     MAX_VIDEO_BYTES,
     type FileType,
     type MediaFile,
+    type PaginationMeta,
     type UploadItem,
 } from "@/pages/dashboard/types";
 
@@ -21,21 +24,67 @@ export default function DashboardPage() {
     const videoInput = useRef<HTMLInputElement>(null);
     const nextId = useRef(0);
     const [files, setFiles] = useState<MediaFile[]>([]);
+    const [meta, setMeta] = useState<PaginationMeta | null>(null);
+    const [page, setPage] = useState(1);
+    const [searchInput, setSearchInput] = useState("");
+    const [search, setSearch] = useState("");
+    const [reloadKey, setReloadKey] = useState(0);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState("");
     const [queue, setQueue] = useState<UploadItem[]>([]);
 
+    // Debounce: search 300ms after the user stops typing.
     useEffect(() => {
+        const timer = setTimeout(() => {
+            setSearch(searchInput.trim());
+            setPage(1);
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [searchInput]);
+
+    useEffect(() => {
+        // Ignore the response of an outdated request.
+        let cancelled = false;
+
+        setLoading(true);
+        setLoadError("");
+
         filesApi
-            .list()
-            .then(({ data }) => setFiles(data))
-            .catch((err) =>
-                setLoadError(
-                    getErrorMessage(err, "Could not load your files."),
-                ),
-            )
-            .finally(() => setLoading(false));
-    }, []);
+            .list({ page, search })
+            .then(({ data }) => {
+                if (cancelled) {
+                    return;
+                }
+
+                // The last file of this page was deleted.
+                if (data.data.length === 0 && page > 1) {
+                    setPage(page - 1);
+                    return;
+                }
+
+                setFiles(data.data);
+                setMeta(data.meta);
+            })
+            .catch((err) => {
+                if (!cancelled) {
+                    setLoadError(
+                        getErrorMessage(err, "Could not load your files."),
+                    );
+                }
+            })
+            .finally(() => {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [page, search, reloadKey]);
+
+    const reload = (): void => setReloadKey((key) => key + 1);
 
     const updateItem = (id: number, patch: Partial<UploadItem>): void => {
         setQueue((items) =>
@@ -80,7 +129,7 @@ export default function DashboardPage() {
                 progress: 0,
             });
 
-            const { data } = await filesApi.upload(body, (event) => {
+            await filesApi.upload(body, (event) => {
                 updateItem(id, {
                     progress: Math.round(
                         (event.loaded / (event.total ?? upload.size)) * 100,
@@ -88,8 +137,8 @@ export default function DashboardPage() {
                 });
             });
 
-            setFiles((current) => [data, ...current]);
             removeItem(id);
+            reload();
         } catch (err) {
             updateItem(id, {
                 status: "error",
@@ -133,6 +182,11 @@ export default function DashboardPage() {
                 })),
             ]);
 
+            // New files appear first on page 1, so show that view.
+            setSearchInput("");
+            setSearch("");
+            setPage(1);
+
             for (const { id, file } of items) {
                 await uploadOne(id, file, type);
             }
@@ -141,7 +195,10 @@ export default function DashboardPage() {
     const deleteFile = async (file: MediaFile): Promise<void> => {
         await filesApi.remove(file.id);
         setFiles((current) => current.filter((item) => item.id !== file.id));
+        reload();
     };
+
+    const total = meta?.total ?? 0;
 
     return (
         <div className="min-h-screen">
@@ -169,9 +226,7 @@ export default function DashboardPage() {
                     <div>
                         <h1 className="text-2xl font-semibold">My files</h1>
                         <p className="text-sm text-muted-foreground">
-                            {files.length === 1
-                                ? "1 file"
-                                : `${files.length} files`}
+                            {total === 1 ? "1 file" : `${total} files`}
                         </p>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
@@ -258,11 +313,18 @@ export default function DashboardPage() {
                 )}
 
                 <div className="mt-6">
+                    <SearchInput
+                        value={searchInput}
+                        onChange={setSearchInput}
+                    />
+                </div>
+
+                <div className="mt-6">
                     {loadError && (
                         <StatusMessage type="error">{loadError}</StatusMessage>
                     )}
 
-                    {loading && (
+                    {loading && files.length === 0 && (
                         <div className="flex justify-center py-16">
                             <Loader2 className="size-6 animate-spin text-muted-foreground" />
                         </div>
@@ -270,13 +332,16 @@ export default function DashboardPage() {
 
                     {!loading && !loadError && files.length === 0 && (
                         <p className="rounded-2xl border-2 border-dashed border-input px-6 py-16 text-center text-sm text-muted-foreground">
-                            No files yet. Upload an image or a video to get
-                            started.
+                            {search
+                                ? "No files match your search."
+                                : "No files yet. Upload an image or a video to get started."}
                         </p>
                     )}
 
                     {files.length > 0 && (
-                        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5">
+                        <ul
+                            className={`grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 ${loading ? "opacity-60" : ""}`}
+                        >
                             {files.map((file) => (
                                 <li key={file.id}>
                                     <FileCard
@@ -286,6 +351,14 @@ export default function DashboardPage() {
                                 </li>
                             ))}
                         </ul>
+                    )}
+
+                    {meta && (
+                        <DataPagination
+                            meta={meta}
+                            disabled={loading}
+                            onPageChange={setPage}
+                        />
                     )}
                 </div>
             </main>

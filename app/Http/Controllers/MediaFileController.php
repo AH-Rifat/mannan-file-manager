@@ -4,19 +4,31 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreMediaFileRequest;
 use App\Models\MediaFile;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class MediaFileController extends Controller
 {
-    public function index(Request $request): JsonResponse
+    private const PER_PAGE = 12;
+
+    public function index(Request $request): AnonymousResourceCollection
     {
-        return response()->json(
-            $request->user()->mediaFiles()->latest('id')->get(),
-        );
+        $search = trim((string) $request->query('search', ''));
+        // Treat % and _ as normal characters, not as LIKE wildcards.
+        $pattern = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
+
+        $files = $request->user()->mediaFiles()
+            ->when($search !== '', fn (Builder $query) => $query->whereRaw("name like ? escape '!'", [$pattern]))
+            ->latest('id')
+            ->paginate(self::PER_PAGE);
+
+        return JsonResource::collection($files);
     }
 
     public function store(StoreMediaFileRequest $request): JsonResponse

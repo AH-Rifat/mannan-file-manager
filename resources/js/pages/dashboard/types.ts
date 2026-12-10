@@ -10,6 +10,17 @@ export interface MediaFile {
     created_at: string;
 }
 
+export interface PaginationMeta {
+    current_page: number;
+    last_page: number;
+    total: number;
+}
+
+export interface PaginatedFiles {
+    data: MediaFile[];
+    meta: PaginationMeta;
+}
+
 export type FileType = MediaFile["type"];
 
 export interface UploadItem {

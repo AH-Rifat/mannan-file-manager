@@ -1,9 +1,10 @@
 import type { AxiosProgressEvent } from "axios";
 import api from "@/lib/api";
-import type { MediaFile } from "./types";
+import type { MediaFile, PaginatedFiles } from "./types";
 
 export const filesApi = {
-    list: () => api.get<MediaFile[]>("/api/files"),
+    list: (params: { page: number; search: string }) =>
+        api.get<PaginatedFiles>("/api/files", { params }),
     upload: (
         body: FormData,
         onUploadProgress: (event: AxiosProgressEvent) => void,
