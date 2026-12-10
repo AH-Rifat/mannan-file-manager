@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2, Plus, Search, StickyNote, X } from "lucide-react";
+import DataPagination from "@/components/DataPagination";
 import Navbar from "@/components/Navbar";
 import StatusMessage from "@/components/StatusMessage";
 import { Button } from "@/components/ui/button";
@@ -171,28 +172,12 @@ export default function NotesPage() {
                     </ul>
                 )}
 
-                {meta && meta.last_page > 1 && (
-                    <div className="mt-6 flex items-center justify-center gap-3">
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            disabled={page <= 1 || loading}
-                            onClick={() => setPage(page - 1)}
-                        >
-                            Previous
-                        </Button>
-                        <span className="text-sm text-muted-foreground">
-                            Page {meta.current_page} of {meta.last_page}
-                        </span>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            disabled={page >= meta.last_page || loading}
-                            onClick={() => setPage(page + 1)}
-                        >
-                            Next
-                        </Button>
-                    </div>
+                {meta && (
+                    <DataPagination
+                        meta={meta}
+                        disabled={loading}
+                        onPageChange={setPage}
+                    />
                 )}
 
                 <NoteFormDialog
